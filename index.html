@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f19">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Design animated LED scenes on a virtual Christmas tree and take them home to TreeMapper.">
+<title>TreeMapper Studio</title>
+<link rel="icon" href="./tree.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+<header><div class="logo"><img src="./tree.svg" alt="" width="36" height="36">TreeMapper <span>Studio</span></div>
+<button id="install" class="quiet">Install</button>
+<button id="share"><svg viewBox="0 0 24 24"><path d="M8 10l8-5M8 14l8 5"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg>Share</button></header>
+<main>
+<section id="stage" aria-label="3D scene preview">
+<div class="badge"><i></i> Simulated tree <span>·</span> 480 LEDs</div>
+<canvas tabindex="0" aria-label="3D tree. Drag or use the left and right arrow keys to rotate."></canvas>
+<div class="transport">
+<button id="play" aria-label="Pause preview"></button>
+<button id="spin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M18 7c3 1 4 3 4 5 0 4-5 6-10 6S2 16 2 12s5-6 11-6m-3-3 3 3-3 3"/></svg>Orbit</button>
+<button id="front">Front</button>
+</div>
+</section>
+<section class="panel">
+<div class="row"><span class="eyebrow">Scene library</span><button id="browse" class="link">All scenes</button></div>
+<div class="title"><h1 id="name"></h1><div class="nav"><button id="prev" aria-label="Previous scene">‹</button><button id="next" aria-label="Next scene">›</button></div></div>
+<div class="favorites" id="picks"></div>
+<hr>
+<div class="row"><h2>Adjust scene</h2><button class="link" id="reset">Reset</button></div>
+<div id="controls"></div>
+<button class="primary" id="connect"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M9 17a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r=".7"/></svg>Open on my tree</button>
+<p class="hint">Requires TreeMapper on your home Wi-Fi.</p>
+</section>
+</main>
+<dialog id="library"><form method="dialog"><h2>Scene library</h2><button aria-label="Close">×</button></form><input type="search" id="filter" placeholder="Search scenes" aria-label="Search scenes"><div id="list"></div><div class="row"><input id="code" placeholder="Paste a design link or code" aria-label="Design code" maxlength="200"><button id="load">Load code</button></div></dialog>
+<dialog id="bridge"><form method="dialog"><h2>Open on my tree</h2><button aria-label="Close">×</button></form>
+<p>Join the same Wi-Fi as your computer. Run TreeMapper and enter the HTTPS address it prints for your phone.</p>
+<form id="send">
+<label for="host">TreeMapper address</label>
+<input id="host" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://192.168.1.20:8443" required>
+<label class="remember"><input type="checkbox" id="remember"> Remember on this device</label>
+<p id="error" role="alert"></p>
+<button class="primary">Review in TreeMapper</button></form>
+<p>Only the scene settings travel with you. Review and save a copy before playing it. Your lights stay unchanged until you press Play.</p>
+</dialog>
+<dialog id="info"><form method="dialog"><h2 id="heading"></h2><button aria-label="Close">×</button></form><p id="message"></p><input id="copy" aria-label="Design link" readonly hidden></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="./studio.js"></script>
+</body></html>
