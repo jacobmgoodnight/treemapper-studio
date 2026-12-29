@@ -1,4 +1,4 @@
-const version = "0dd475b79b81e2f9", assets = ["index.html","studio.js","studio.css","tree.js","tree.svg","icon-192.png","icon-512.png","app.webmanifest","shared/studio.js","shared/compositor.js","shared/effects.js","shared/util.js","shared/palette.js","shared/layouts.js","shared/font.js","shared/interactive.js","shared/picture.js"];
+const version = "6fad6536229d3403", assets = ["index.html","studio.js","studio.css","tree.js","tree.svg","icon-192.png","icon-512.png","app.webmanifest","shared/studio.js","shared/compositor.js","shared/effects.js","shared/util.js","shared/palette.js","shared/layouts.js","shared/font.js","shared/interactive.js","shared/picture.js"];
 // The build prepends version and assets. Cache exactly one complete app version.
 // Waiting workers activate after the old tabs close, so modules never mix versions.
 const prefix = 'treemapper-studio:' + self.registration.scope + ':';

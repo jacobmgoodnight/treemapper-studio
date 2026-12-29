@@ -71,6 +71,16 @@ function update() {
   write('mix', code);
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 }
+// Following a shared link from an already open Studio tab only changes
+// the fragment, so the browser does not boot the app again.
+window.addEventListener('hashchange', () => {
+  if (!location.hash.startsWith('#mix=')) return;
+  try {
+    recipe = decodeRecipe(location.hash.slice(5));
+    document.querySelector('dialog[open]')?.close();
+    update();
+  } catch (e) { notify(e.message); }
+});
 $('#reset').onclick = () => select(recipe.id);
 function cycle(delta) { select(choices[(choices.findIndex(s => s.id === recipe.id) + choices.length + delta) % choices.length].id); }
 $('#next').onclick = () => cycle(1); $('#prev').onclick = () => cycle(-1);
